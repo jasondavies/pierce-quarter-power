@@ -695,10 +695,11 @@ dividends into the constants.
 
 \section*{Formal verification and provenance}
 
-The accompanying Lean~4 project \texttt{pierce-quarter-power}
-states the results directly for any sequence of natural numbers
-satisfying the division rule through its first zero.
-The six statements are in \lean{PierceQuarter}. The declarations
+The repository \url{https://github.com/jasondavies/pierce-quarter-power}
+contains the Lean~4 proofs and instructions for checking them.
+The six statements in the namespace \lean{PierceQuarter} concern
+sequences of natural numbers satisfying the division rule through
+the first zero. The declarations
 \lean{exists_run} and \lean{unique_run} establish existence and
 uniqueness up to that zero. Theorems~\ref{thm:global} and~\ref{thm:local}
 are \lean{quarter_power} and \lean{dyadic}, with explicit quantifiers
@@ -714,7 +715,7 @@ choice of columns. Both proofs derive all the required
 number-theoretic estimates.
 
 Jason Davies initiated and directed this investigation.
-OpenAI's Codex developed the quarter-power argument and its Lean
+GPT-6.3-Astra (OpenAI) developed the quarter-power argument and its Lean
 formalisation, drafted and revised the manuscript, and performed
 mathematical and bibliographic checks. The project reuses the
 elementary orbit definitions and lemmas from the author's earlier

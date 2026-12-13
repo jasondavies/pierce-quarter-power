@@ -79,7 +79,7 @@ The script fetches the required Mathlib cache, checks the pinned revisions, buil
 
 ## Provenance and review
 
-Jason Davies initiated and directed this investigation. OpenAI Codex developed the quarter-power arguments, worked out the Lean proofs, drafted the manuscript and supporting documents, and performed mathematical and bibliographic checks. The result grew out of working drafts from the same investigation. The preliminary publication package used a weaker error term. Its audit and its proof by residue classes apply to that earlier version.
+Jason Davies initiated and directed this investigation. GPT-6.3-Astra (OpenAI) developed the quarter-power arguments, worked out the Lean proofs, drafted the manuscript and supporting documents, and performed mathematical and bibliographic checks. The result grew out of working drafts from the same investigation. The preliminary publication package used a weaker error term. Its audit and its proof by residue classes apply to that earlier version.
 
 The [elementary orbit file](PierceQuarter/Orbit.lean) adapts [the definitions from the earlier registered development](https://github.com/jasondavies/pierce-length-bound/blob/6da6511cea9f8526054dd5ad60d77164f45de52e/PierceLengthBound/Defs.lean) by changing imports and namespace. The verification tools also reuse prior work. No file or build product from the original checkout is needed. The [literature review](LITERATURE.md) documents the comparison with available results. Priority is uncertain. No independent human review of the present version is recorded.
 

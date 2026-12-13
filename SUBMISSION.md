@@ -12,6 +12,7 @@
 | [MSC 2020](https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/main/taxonomies/msc2020-codes.json) | Primary 11A67, secondary 11Y16 |
 | Keywords | Pierce expansions, iterated remainders, determinant method, formal verification |
 | Manuscript | [PDF](paper/paper.pdf) and [single-file source](paper/paper.tex) |
+| Planned repository | [jasondavies/pierce-quarter-power](https://github.com/jasondavies/pierce-quarter-power) |
 | Formalisation | Lean 4.35.0 and Mathlib, with [six compared statements](Challenge.lean) |
 
 The [previous Hexagon paper](https://hexagonmath.org/2610.00588v1) links to [ORCID 0009-0009-2264-445X](https://orcid.org/0009-0009-2264-445X). Confirm the contributor account at deposit. The Palomar metadata uses the author's name as a string and omits optional ORCID information.
@@ -37,7 +38,7 @@ in Lean 4.
 
 ## Provenance text for review
 
-Jason Davies initiated and directed this investigation. OpenAI Codex developed the quarter-power argument and its Lean 4 formalisation, drafted and revised the manuscript, and performed mathematical and bibliographic checks. The formalisation reuses elementary definitions and lemmas for the iteration from the author's earlier work. The accompanying paper and Lean project give the same quantitative bounds. The proof uses the standard axioms of Lean and no additional number-theoretic hypothesis. The mathematical audit and mechanical checks are distinct from independent human peer review.
+Jason Davies initiated and directed this investigation. GPT-6.3-Astra (OpenAI) developed the quarter-power argument and its Lean 4 formalisation, drafted and revised the manuscript, and performed mathematical and bibliographic checks. The formalisation reuses elementary definitions and lemmas for the iteration from the author's earlier work. The accompanying paper and Lean project give the same quantitative bounds. The proof uses the standard axioms of Lean and no additional number-theoretic hypothesis. The mathematical audit and mechanical checks are distinct from independent human peer review.
 
 The text was primarily AI-generated. The author should describe his own understanding, participation and review as they stand at submission. The earlier paper's declarations of personal understanding and model use do not determine the answers for this paper.
 
@@ -69,6 +70,6 @@ Use the [official instructions](https://palomar-registry.org/how-to-submit) and 
 
 ## New Hexagon work
 
-[Hexagon’s deposit guidance](https://hexagonmath.org/about) calls for pdfLaTeX sources and excludes formalisation code. Upload **only `dist/pierce-quarter-power-tex.zip`** as the manuscript source. The bibliography is included. The TeX file has no local package, data, image or shell-escape dependency. A separate formalisation link can point to the new Palomar entry once it exists. The paper does not depend on a provisional URL or identifier.
+[Hexagon’s deposit guidance](https://hexagonmath.org/about) calls for pdfLaTeX sources and excludes formalisation code. Upload **only `dist/pierce-quarter-power-tex.zip`** as the manuscript source. The bibliography is included. The TeX file has no local package, data, image or shell-escape dependency. A separate formalisation link can point to the new Palomar entry once it exists. Before deposit, check that the GitHub link in the paper opens the public repository and that the published revision matches the submission.
 
 Use the contributor's ORCID-linked account, confirm authorship, correctness and prior-work disclosures, and select the paper distribution licence at deposit. The earlier paper used CC BY 4.0. No Hexagon licence is selected here. Check the rendered preview, especially the denominators $2\log 2$ and $2\log(1/s)$, the half-open interval, author details and links. Final deposit and all venue attestations remain with the contributor.

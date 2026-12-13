@@ -72,7 +72,7 @@ def check_pdf(pdf, tex):
                       info, re.M), "Unexpected PDF title")
     urls = {line.split()[-1] for line in read("pdfinfo", "-url", pdf).splitlines()[1:]
             if line.strip()}
-    expected = set(re.findall(r"\\(?:art|href){((?:https://|mailto:)[^}]+)}", tex))
+    expected = set(re.findall(r"\\(?:art|href|url){((?:https://|mailto:)[^}]+)}", tex))
     require(urls == expected and "mailto:jason@jasondavies.com" in urls,
             f"Unexpected external links: {urls ^ expected}")
     fonts = read("pdffonts", pdf).splitlines()[2:]

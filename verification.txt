@@ -37,13 +37,13 @@ a142bae3edf07515089bcb25723f58f888e3e96dc2883f0ed41241085ce8c980  PierceQuarter/
 8f4f876110b7e327b2fd7fe2c2836a438cb9c9dc35855502d809cf87d9c77e8a  PierceQuarter.lean
 efeeba02f32aa08cc882828b76e395866de34800c0cf6d97ed2f36b71d8fa49f  Solution.lean
 7e822d938558416ef9dbba33d9bb31c90f727f9fd8402d69518f97e1fc2a6715  comparator.json
-9770c856786ce4f75b14066a5e5836d8e0060a47f7714e38494d434c96da8a9d  formalization.yaml
+cc5404b53772fe912d1d58c13562d97546427b46c82a9a85c189683347190cb9  formalization.yaml
 0f1d84468ea911a6e6876409bea9d653b1f8f1814889c8055c60956a37b496b4  lake-manifest.json
 7d46db94339a85377892413996ce56d274de337085b680a0c1fdd52b112f028e  lakefile.toml
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
-34b2ef9d6ee2136b4fabe4a1bff7214d2ff4bdb13ed625d8c8c641c95318e50b  paper/paper.pdf
-ab22902ce7179a68755f766b9fa1baa5bdd3954abc00c33deec490b5bb0083f3  paper/paper.tex
-2265c55612f81979032f4004e7cfea8c4cd35e26678e4a7479ec5bb0d518caab  scripts/build_paper.py
+77f585cda3d82deea1f2c107f3d5b1608a1d106d57966c2e0031ccea98d72034  paper/paper.pdf
+9c7beea641e047f31a50a5b51e3b46bb090498df1bcf0dd811edc4d283656340  paper/paper.tex
+a741e99592d9b21ab59c90d35b1b91b8ab7e6926f9f2614503d2d0d494a88b95  scripts/build_paper.py
 45bc296bc99cafc2119f4322894cc4ed2b1d2f25af717045fc1c50543a892492  scripts/check_math.py
 080419052cc720a71d07165812328ef4bd8eed8b88cb14ab0c9d03e99979e24f  scripts/check_sources.py
 1bd40a310e3ee6d2ed5f916bf341c2e8fda194ed5d5cd8c642d8074e7d984f21  scripts/controls.py
@@ -66,8 +66,8 @@ Checked 315 greedy minors after projection on all rows.
 python3 scripts/build_paper.py
 Checked 33 labels and all 12 bibliography entries.
 This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)
-Checked 10 pages, 22 embedded fonts and 13 distinct external links.
-Wrote paper/paper.pdf with SHA-256 34b2ef9d6ee2136b4fabe4a1bff7214d2ff4bdb13ed625d8c8c641c95318e50b
+Checked 10 pages, 22 embedded fonts and 14 distinct external links.
+Wrote paper/paper.pdf with SHA-256 77f585cda3d82deea1f2c107f3d5b1608a1d106d57966c2e0031ccea98d72034
 /usr/bin/python3 scripts/check_sources.py --schema "build/v0.4.schema.json"
 Checked toolchain, licence, Lake project and 9 Git pins.
 Checked 33 Lean modules and separation of the two import graphs.

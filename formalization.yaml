@@ -92,14 +92,15 @@ automation:
         manuscript and an audit of a weaker quantitative result. Precise model
         revisions for those sessions were not recorded in the drafts.
     - method: agent
-      models: [OpenAI GPT-6]
+      models: ["GPT-6.3-Astra (OpenAI)"]
       framework: OpenAI Codex
       tool_setup: >-
         Revised the argument, formalised the two leading coefficients and
         their uniform error terms, checked the statements and proof, prepared
         the manuscript and supporting files and ran verification.
   notes: >-
-    Jason Davies initiated and directed the investigation. The earlier
+    Jason Davies initiated and directed the investigation and supplied
+    the model name GPT-6.3-Astra for the manuscript. The earlier
     formalisation credits OpenAI Codex and Anthropic Claude Code for its
     development. No resource or cost estimates are asserted.
 

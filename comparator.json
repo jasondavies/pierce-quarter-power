@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PierceQuarter.exists_run",
+    "PierceQuarter.unique_run",
+    "PierceQuarter.quarter_power",
+    "PierceQuarter.dyadic",
+    "PierceQuarter.uniform",
+    "PierceQuarter.local_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

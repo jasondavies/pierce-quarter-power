@@ -1,0 +1,795 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[width=6.25in,height=9.1in,footskip=29pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,66,116}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A quarter-power bound for finite Pierce expansions},
+  pdfauthor={Jason Davies},
+  pdfsubject={Uniform bounds for the iteration x maps to a mod x},
+  pdfkeywords={Pierce expansion, iterated remainders, rank of evaluation matrices, Lean}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_\infty}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\lean}[1]{\texttt{\nolinkurl{#1}}}
+\newcommand{\art}[2]{\href{#1}{\emph{#2}}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+
+\title{A quarter-power bound for\\finite Pierce expansions}
+\author{Jason Davies\thanks{\href{mailto:jason@jasondavies.com}{\texttt{jason@jasondavies.com}}}}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $0<b<a$, let $P(a,b)$ be the number of steps taken by
+$x\mapsto a\bmod x$ to reach zero from $b$. We prove, uniformly in $b$,
+\[
+ P(a,b)\le a^{1/4}\exp\!\left(\frac{L^2}{2\log 2}+O(L\log L)\right),
+ \qquad L=\log\log a.
+\]
+For $s$ in a compact subinterval of $(0,1)$ we obtain a corresponding
+bound for the visits to $[a^s,2a^s)$, with $1/4$ replaced by $s(1-s)$
+and $\log 2$ by $\log(1/s)$. We evaluate monomials in the remainders
+and quotients along consecutive segments of the orbit. An induction
+on the segment length controls linear combinations of the rows.
+Multiplication by a polynomial in the first remainder then separates
+groups of rows at a small cost in rank. The bounds are formalised
+in Lean~4.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Keep the dividend $a$ fixed. Starting with $b_0=b$, where $0<b<a$,
+write
+\begin{equation}\label{eq:orbit}
+     a=q_i b_i+b_{i+1},\qquad 0\le b_{i+1}<b_i,
+\end{equation}
+as long as $b_i>0$. Let $P(a,b)$ be the first index $n$ with $b_n=0$.
+Thus $P(a,b)$ counts the positive terms, including $b_0$. For instance,
+the orbit $22,13,9,8,3,2,1,0$ gives $P(35,22)=7$~\cite{OPG}.
+The quotients increase strictly since $a>(q_i+1)b_{i+1}$.
+Iterating $b_i/a=(1-b_{i+1}/a)/q_i$ gives the finite Pierce
+expansion~\cite{Pierce,Shallit}
+\[
+             \frac ba=\sum_{i=0}^{n-1}
+                    \frac{(-1)^i}{q_0q_1\cdots q_i}.
+\]
+
+All logarithms are natural. Write $N=\log a$ and $L=\log N$.
+
+\begin{theorem}\label{thm:global}
+As $a\to\infty$, uniformly in the integer $0<b<a$,
+\begin{equation}\label{eq:global}
+ P(a,b)\le a^{1/4}\exp\!\left(\frac{L^2}{2\log 2}+O(L\log L)\right).
+\end{equation}
+\end{theorem}
+
+No coprimality condition is needed. The exponent $1/4$ is the maximum
+of a function of the size of the remainders. For real $1\le A\le a$
+put
+\[
+ V(a,b,A)=\#\{0\le i<P(a,b): A\le b_i<2A\},
+ \qquad s=\frac{\log A}{\log a}.
+\]
+
+\begin{theorem}\label{thm:local}
+Fix $0<c<1/2$. As $a\to\infty$, uniformly in $0<b<a$ and $A$
+with $c\le s\le1-c$,
+\begin{equation}\label{eq:local}
+ V(a,b,A)\le a^{s(1-s)}
+       \exp\!\left(\frac{L^2}{2\log(1/s)}+O_c(L\log L)\right).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:power}
+For every $\eps>0$, uniformly in $0<b<a$ and $1\le A\le a$,
+\[
+       P(a,b)\ll_\eps a^{1/4+\eps},\qquad
+       V(a,b,A)\ll_\eps a^{s(1-s)+\eps}.
+\]
+\end{corollary}
+
+\subsection*{Earlier work}
+
+Erd\H{o}s and Shallit \cite[p.~44]{ES} suggested that
+$P(a,b)\ll(\log a)^2$. This question remains open~\cite{OPG}.
+The maximum over $b$ is $\gg\log a$ infinitely often
+\cite[Theorem~6]{ES} and $\gg\log a/\log\log a$ for every sufficiently
+large $a$ \cite[Theorem~3]{Keselj}. See also
+\cite[Theorem~1.2]{CP} and \cite[Theorem~1.5]{BGJK}.
+
+Shallit \cite[Theorem~19]{Shallit} obtained a square-root upper bound.
+Mays \cite[Algorithm~6]{Mays} studied the iteration among variants of
+the division algorithm. Erd\H{o}s and Shallit \cite[Theorem~2]{ES}
+used a divisor estimate to reach $a^{1/3+\eps}$, and
+Ke\v{s}elj \cite[Theorem~2]{Keselj} obtained $O((a\log a)^{1/3})$.
+Chase and Pandey \cite[Theorem~1.1]{CP} broke the exponent $1/3$
+by estimating exponential sums, obtaining $1/3-2/177+\eps$.
+
+The author's earlier work \cite[Theorem~1.1]{Davies} used Hankel
+determinants and integer points on curves to obtain the exponent
+\[
+          \frac{41301-3\sqrt{82849}}{137480}+\eps
+             =0.2941336553\ldots+\eps .
+\]
+It also gave $P(a,b)\ll a^{1/4}\sqrt{1+r}$ \cite[Theorem~1.5]{Davies},
+where $r$ counts strict rises in the increments $q_{i+1}-q_i$.
+That estimate is particularly useful when $r$ is small.
+Theorem~\ref{thm:global} is independent of $r$.
+
+Related questions concern the average over starting values~\cite{Ahn}
+and the set of remainders attained at a fixed depth~\cite{BGJK,BV}.
+Here we follow a single starting value through all depths.
+
+\subsection*{Why a quarter power?}
+
+Take an interval near $B=a^p$ with $0<p<1$. Put $q=1-p$ and $C=a/B$.
+A remainder $x$ and its quotient $y$ have sizes about $a^p$ and
+$a^q$. There are about $w/p+w/q=w/(pq)$ powers $x^u$ or $y^v$
+of size up to $a^w$, counting the constant once. The normalised
+variables $x/B$ and $y/C$ are nearly reciprocal. If they were
+exact reciprocals, the powers would give consecutive Laurent
+monomials. A linear combination could then vanish to order about
+$w/(pq)$ at $x/B=1$. This would compensate for the size $a^w$
+on an interval of relative width about $a^{-pq}$. Covering a dyadic
+interval would cost about $a^{pq}$ such intervals.
+
+The obstruction to treating the variables as reciprocals is also the
+source of extra information. If $x'$ is the next remainder, then
+$xy=a-x'$. For example, at $B=C=\sqrt a$ we have
+\[
+             -B(x/B-1)(y/B-1)=x+y-2B+x'/B.
+\]
+A small centred product introduces the \emph{next} remainder.
+We keep a whole segment of consecutive divisions and give the
+variables at each position a larger weight than at the preceding one.
+The relation $xy=a-x'$ allows the weights to grow by a factor
+$\lambda$ close to $1/p$ per step. With a cutoff of size
+$N L^{O(1)}$, the logarithm of the number of choices at position
+$i$ is then bounded by $\max(0,L-i\log\lambda)+O_c(\log L)$ over
+$O_c(L)$ positions. The second term in~\eqref{eq:local} comes from the sum
+\[
+        \sum_{i\ge0}\max(0,L-i\log\lambda)
+                =\frac{L^2}{2\log\lambda}+O_c(L).
+\]
+
+To turn this monomial count into a bound for the number of starts,
+we take a row for each start and a column for each monomial. As in
+the determinant method~\cite{BP}, we use integrality together with
+real estimates on columns. Section~\ref{sec:separation} shows how
+a polynomial in one injective coordinate makes the rank nearly
+additive on separated groups of rows. To find suitable bounded
+columns, we must control terms beyond the cutoff introduced by
+centring. We do this by induction on linear combinations of rows
+in Section~\ref{sec:dual}, then pass to columns by duality.
+
+\section{Separating two sets of rows}\label{sec:separation}
+
+A column on a finite set $\Omega$ is a real-valued function on
+$\Omega$. Its norm $\norm f$ is the largest absolute value of an entry.
+For a column space $\cV$ and a set $S\subseteq\Omega$ write
+$r_{\cV}(S)$ for the dimension of the restriction of $\cV$ to $S$.
+We will need the following property, for a number $K\ge0$.
+
+\begin{quote}
+For every nonempty $S\subseteq\Omega$, there are $r_{\cV}(S)$ columns
+in $\cV$, each of norm at most $e^K$ on \emph{all} of $\Omega$,
+and a square minor of these columns on $S$ of absolute value at
+least one.
+\end{quote}
+
+The columns may depend on $S$. The bound outside $S$ will control
+the off-diagonal blocks in the next proof.
+
+\begin{lemma}\label{lem:split}
+Let $\cV\subseteq\cV'$ be column spaces, with $\cV$ containing the
+constant column $1$ and satisfying the property above. Suppose that
+$z$ takes distinct real values on the rows, and
+$(z-z_0)^T\cV\subseteq\cV'$ for every real $z_0$, where $T\ge1$
+is an integer. For any $m\ge8$ rows and any integer $J\ge2$, there
+are disjoint subsets $U,V$ of those rows such that
+\[
+   |U|,|V|\le 3m/4,\qquad |U|+|V|\ge (1-1/J)m,
+\]
+and
+\begin{equation}\label{eq:split}
+ r_{\cV'}(U\cup V)\ \ge\
+ \left(1-\frac{8J(K+\log(2m))}{T}\right)
+ \bigl(r_{\cV}(U)+r_{\cV}(V)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $k=\cl{m/4}$. Among the $m$ values of $z$, take a shortest
+closed interval containing $k$ values. Write $z_0$ for its centre
+and $D>0$ for its length. The interval of radius $D$ about $z_0$
+contains at most $3(k-1)<3m/4$ values, since three intervals
+of length $2D/3$ cover it. Divide $(D/2,D]$ into $J$ equal parts.
+One part $(R,R+h]$, with $h=D/(2J)$, contains at most $m/J$ of the
+distances $|z-z_0|$. Take $U$ with distance at most $R$ and $V$
+with distance greater than $R+h$. Then $|U|\ge k$ and $|V|>m/4$,
+which gives the stated size bounds.
+
+Define
+\[
+      f(z)=\left(\frac{z-z_0}{\sqrt{R(R+h)}}\right)^T,\qquad
+      E=\frac{T}{8J}.
+\]
+We have $|f|\le e^{-E}$ on $U$ and $|f|\ge e^E$ on $V$, since
+$\log(1+h/R)\ge h/(R+h)\ge1/(2J)$.
+
+Select columns and rows for $U$ and $V$ by the stated property.
+Write $A$ for the columns selected for $U$ and $B$ for those
+selected for $V$, each restricted to all the selected rows.
+The square matrix $[A,f B]$ has order
+$r=r_{\cV}(U)+r_{\cV}(V)\le m$ and rank at most $r_{\cV'}(U\cup V)$.
+Divide the rows from $V$ by their respective values of $f$. The
+resulting matrix has the form
+\[
+ M=\begin{pmatrix} A_U & f_U B_U\\ f_V^{-1} A_V & B_V \end{pmatrix},
+ \qquad
+ M_0=\begin{pmatrix} A_U & 0\\ 0 & B_V\end{pmatrix},
+\]
+where multiplication by $f$ is row by row. Thus $|\det M_0|\ge1$,
+the entries of $M$ are at most $e^K$ in absolute value, and those
+of $M_0-M$ are at most $e^{K-E}$.
+
+If $\rk M=r-d$, expand $\det M_0$ by writing each column as a
+column of $M$ plus a column of $M_0-M$. A nonzero term uses at
+least $d$ columns of the difference. Expanding each such determinant
+over permutations gives
+\[
+              1\le |\det M_0|\le 2^r r!\,e^{Kr-Ed}.
+\]
+Hence $Ed\le r(K+\log(2m))$, which proves~\eqref{eq:split}.
+\end{proof}
+
+\section{Consecutive divisions and their weights}\label{sec:grades}
+
+Fix $c,s,A$ as in Theorem~\ref{thm:local}, and set $t=s(1-s)$.
+All estimates from here to the proof of that theorem are uniform
+in the stated range. We always take $a$ sufficiently large in
+terms of $c$.
+
+\subsection*{The rows}
+
+Consider a block of consecutive remainders in $[A,2A)$ with minimum
+$B$ and maximum at most $(1+a^{-t}/64)B$. Write
+\[
+       p=\frac{\log B}{N},\qquad q=1-p,\qquad C=a/B.
+\]
+Thus $B=a^p$, $C=a^q$, $p,q\ge c/2$ and
+\begin{equation}\label{eq:pq}
+       0\le p-s\le\frac{\log 2}{N},\qquad
+       |pq-t|\le\frac{\log 2}{N}.
+\end{equation}
+
+A row begins at a position in this block and records $n+1$
+successive remainders $x_0,\ldots,x_n$ in the block, together
+with their quotients $y_0,\ldots,y_n$. We will choose $n$ below.
+Rows may overlap. On any nonempty set of these rows, use the same
+notation $x_i,y_i$ for the resulting integer columns. For $0\le i<n$ we have
+\begin{equation}\label{eq:link}
+                         x_i y_i=a-x_{i+1}.
+\end{equation}
+At every position, including $i=n$,
+\begin{equation}\label{eq:box}
+          \norm{x_i/B-1},\ \norm{y_i/C-1}\le a^{-t}/16.
+\end{equation}
+Indeed $a/x_i-1<y_i\le a/x_i$ gives
+$0\le1-y_i/C\le a^{-t}/64+1/C$, and
+$1/C<2a^{s-1}=2a^{-t-(1-s)^2}$.
+Every tail of a row satisfies the corresponding shorter list
+of conditions.
+
+\subsection*{Ordering the powers}
+
+Suppress the subscript $i$. Exponents $u,v$ are nonnegative integers.
+Call $x^u y^v$ \emph{pure} if $uv=0$. Order the pure powers by increasing weight
+$pu+qv$, putting a power of $y$ first in a tie and listing the
+constant just once. Write
+\[
+  D_j=x^{u_j}y^{v_j},\qquad w_j=pu_j+qv_j,\qquad j=0,1,\ldots .
+\]
+The first $j+1$ signed exponents $u_k-v_k$ form an integer interval
+$[-Q_j,P_j]$. At each step one endpoint is extended by one.
+In particular
+\begin{equation}\label{eq:order}
+  P_j+Q_j=j,\qquad w_j\le pq(j+1).
+\end{equation}
+In fact $w_j\le p(P_j+1)$ and $w_j\le q(Q_j+1)$, and one of
+$w_j=pP_j$, $w_j=qQ_j$ holds. Adding the two bounds on $w_j/p$
+and $w_j/q$, with the corresponding equality, proves~\eqref{eq:order}.
+
+Every $x^u y^v$ can be written uniquely as $D_j(xy)^h$ with
+$h=\min(u,v)$. Define
+\begin{equation}\label{eq:grade}
+ \tau=L^{-2},\quad \lambda=\frac{1}{s+1/L},\quad
+ g_j=w_j+2\tau j,\quad
+ g\bigl(D_j(xy)^h\bigr)=g_j+(1+\tau)h.
+\end{equation}
+The extra $2\tau j$ separates powers even when their weights are equal.
+We call $g$ the grade at one position. For a monomial
+$M=\prod_{i=0}^n x_i^{u_i}y_i^{v_i}$ use the total grade
+\[
+                 \sigma(M)=\sum_{i=0}^n\lambda^i
+                                     g(x_i^{u_i}y_i^{v_i}).
+\]
+We grade the formal monomial before evaluation. When working on
+the tail starting at position $1$, restart the weights at $1$.
+If $U$ is at the first position and $M$ on the tail, the combined
+grade is $g(U)+\lambda\sigma(M)$.
+
+\begin{lemma}\label{lem:grade}
+For a constant $G=p+O_c(\tau)$ we have
+\[
+       g(xU)\le g(U)+G,\qquad
+       \lambda G\le1,\qquad \lambda\ge1+c/2.
+\]
+Moreover $\norm M\le a^{\sigma(M)}$ for all monomials $M$.
+\end{lemma}
+
+\begin{proof}
+For $x^u$ the index is $u+\fl{pu/q}$, by the tie convention.
+Multiplication by $x$ on the nonnegative side increases the index
+by at most $1+\cl{p/q}$. On the negative side it decreases the
+index and increases $h$ by one. In both cases the ordinary weight
+increases by $p$. Thus $G=p+2\tau(1+\cl{p/q})$ suffices. By
+\eqref{eq:pq}, $G\le s+1/L$ for large $a$, giving the claims on
+$\lambda$.
+
+For $U=D_j(xy)^h$ we have $\norm U\le 2^j a^{w_j+h}$ since
+$x\le2B$, $y\le C$ and $xy\le a$. Now $2\le a^{2\tau}$, so
+$\norm U\le a^{g(U)}$. Multiply over the positions.
+\end{proof}
+
+\section{Controlling the terms beyond a cutoff}\label{sec:dual}
+
+On a finite set of rows let $\ell$ be a real linear functional on
+the columns. Use the norm
+$\|\ell\|=\sup_{\norm f\le1}|\ell(f)|$. Define
+\[
+ m_S(\ell)=\sup_{\sigma(M)<S}\frac{|\ell(M)|}{a^{\lambda\sigma(M)}},
+ \qquad
+ m(\ell)=\sup_M\frac{|\ell(M)|}{a^{\lambda\sigma(M)}}.
+\]
+Both suprema run over monomials in the available positions, with
+an empty supremum taken to be zero. Lemma~\ref{lem:grade} gives
+$m(\ell)\le\|\ell\|$. Both $m_S$ and $m$ are subadditive.
+The factor $\lambda$ in these denominators
+will allow for multiplication by the next remainder.
+
+Put $F=NL^7$ and $\alpha=c/2$. Let $n_*$ be the least nonnegative
+integer with $\alpha\lambda^{n_*}>F$. Thus $n_*=O_c(L)$.
+We will ultimately apply the following estimate with $n=n_*$ and
+with $S$ equal to the grade of a single column.
+
+\begin{proposition}\label{prop:dual}
+On rows with positions $0,\ldots,n$, where $0\le n\le n_*$, suppose
+\[
+                    0\le S\le F,\qquad S\le\alpha\lambda^n .
+\]
+Then
+\begin{equation}\label{eq:dual}
+        m(\ell)\le 2^n m_S(\ell)+a^{2n+1-\lambda S}\|\ell\|.
+\end{equation}
+\end{proposition}
+
+In particular, if $\ell$ vanishes on monomials below grade $S$, then
+$|\ell(M)|\le a^{2n+1}\|\ell\|$ at grade $S$. To see why the
+estimate extends to \emph{all} grades as in~\eqref{eq:dual}, we
+first record the calculation at one position.
+
+\subsection*{A centred product}
+
+Suppose $n\ge1$. When passing to the tail, keep the original row
+labels. For a column $U$ at the first position write $\ell_U(f)=\ell(Uf)$.
+The quantities $m(\ell_U)$ and $m_b(\ell_U)$ use the grades on the tail.
+In particular, multiplying a monomial on the tail by $x_1$ costs at
+most $G$ in that grade. Therefore, by~\eqref{eq:link},
+\begin{equation}\label{eq:pair}
+           m(\ell_{Uxy})\le(a+a^{\lambda G})m(\ell_U)
+                              \le 2a\,m(\ell_U),
+\end{equation}
+where $x=x_0$ and $y=y_0$. Indeed, apply $\ell_U$ to
+$(a-x_1)M$ and divide by $a^{\lambda\sigma(M)}$.
+
+For the fixed cutoff $S$ write
+\begin{equation}\label{eq:H}
+        H_j=a^{g_j+(\lambda-1)S} .
+\end{equation}
+The factor $a^{(\lambda-1)S}$ accounts for the change in the weight
+of the tail when we remove the first position. It cancels in
+$H_j/H_k=a^{g_j-g_k}$.
+
+\begin{lemma}\label{lem:centre}
+For $0\le j\le N^2$ put
+\[
+ E_j=\pm a^{w_j}(x/B-1)^{P_j}(y/C-1)^{Q_j},
+\]
+choosing the sign so that the coefficient of $D_j$ is one.
+Then $\norm{E_j}\le a$. If $D\ge0$ and
+$m(\ell_{D_k})\le H_kD$ for every $k<j$, then
+\begin{equation}\label{eq:centre}
+              m(\ell_{E_j}-\ell_{D_j})\le \rho H_j D,
+               \qquad \rho=e^{-\tau N}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:box}, \eqref{eq:order} and~\eqref{eq:pq},
+\[
+       \norm{E_j}\le a^{w_j-tj}16^{-j}\le a^{pq}8^{-j}\le a .
+\]
+Expand the product. For $0\le u\le P_j$, $0\le v\le Q_j$, the
+absolute coefficient of $x^u y^v$ is
+\begin{equation}\label{eq:binom}
+              \binom{P_j}{u}\binom{Q_j}{v} a^{w_j-pu-qv}.
+\end{equation}
+Write $x^u y^v=D_k(xy)^h$. The signed exponent $u-v$ belongs to
+$[-Q_j,P_j]$, so $k\le j$. When $j>0$, the exponent of $D_j$ is
+the newly added endpoint. It is attained only by $(u,v)=(u_j,v_j)$,
+with $h=0$, and~\eqref{eq:binom} is then one. The case $j=0$ gives
+$E_0=D_0=1$.
+
+For any other term let $d=j-k\ge1$. If $u\ge v$, then $P_k=u-v$,
+including $P_0=0$ in case of equality. Thus
+\[
+       h=v\le P_j-u+v=P_j-P_k\le d,\qquad
+       \binom{P_j}{u}\binom{Q_j}{v}\le (j+1)^d.
+\]
+The second inequality uses the complementary index $P_j-u$ in
+the first binomial coefficient. For $v>u$, use $Q_k=v-u$ and the
+complementary index $Q_j-v$ in the second.
+
+Now $pu+qv=w_k+h$. Applying~\eqref{eq:pair} $h$ times, the contribution
+of this term to the left side of~\eqref{eq:centre} is at most
+\[
+    (j+1)^d a^{w_j-w_k-h}(2a)^h H_k D
+       \le \bigl(2(j+1)a^{-2\tau}\bigr)^d H_jD.
+\]
+There are at most $(j+1)^2$ terms. Since $j\le N^2$ and
+$\tau N=N/L^2$ grows faster than $L$, their total is at most
+$\rho H_jD$ for large $a$.
+\end{proof}
+
+\subsection*{Induction on the number of divisions}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dual}]
+Induct on $n$. For $n=0$ we have $\lambda S\le\lambda\alpha\le1$,
+so $m(\ell)\le\|\ell\|$ suffices. For $n\ge1$ put
+\[
+                 D=2^n m_S(\ell)+a^{2n+1-\lambda S}\|\ell\|.
+\]
+We claim that
+\begin{equation}\label{eq:head}
+                        m(\ell_{D_j})\le H_j D
+                             \quad(j\ge0).
+\end{equation}
+We prove this by induction on $j$. For $j>N^2$ we can
+use the slack in the grade directly. Indeed, $\tau j>F$ for large
+$a$, and $2\le a^\tau$. Hence
+\[
+ m(\ell_{D_j})\le\|\ell_{D_j}\|\le 2^ja^{w_j}\|\ell\|
+        \le a^{g_j-S}\|\ell\|\le H_jD .
+\]
+For $j\le N^2$, the induction on $j$ gives~\eqref{eq:centre}.
+
+Set $b'=\max(0,S-g_j)/\lambda$.
+For $\sigma(M)<b'$ on the tail we have
+$g_j+\lambda\sigma(M)<S$ on the full row. It follows that
+\begin{equation}\label{eq:low}
+ m_{b'}(\ell_{D_j})\le H_j m_S(\ell).
+\end{equation}
+Indeed the left side vanishes if $b'=0$. Otherwise the change in
+normalisation costs at most
+$a^{\lambda g_j+(\lambda^2-\lambda)b'}=H_j$.
+
+It is important to apply the induction on $n$ to
+$\ell_{E_j}$, whose norm is at most $a\|\ell\|$.
+Its low moments are controlled by~\eqref{eq:low} and~\eqref{eq:centre}.
+Since $b'\le\alpha\lambda^{n-1}$ and $b'\le F$, this gives
+\begin{align*}
+ m(\ell_{D_j})
+ &\le m(\ell_{E_j})+\rho H_j D\\
+ &\le 2^{n-1}H_j m_S(\ell)
+       +a^{2n-\lambda b'}\|\ell\|
+       +(2^{n-1}+1)\rho H_jD .
+\end{align*}
+The first two terms together are at most $H_jD/2$, since
+$a^{-\lambda b'}\le a^{g_j-S}=H_j a^{-\lambda S}$ and $a\ge2$.
+Also $(2^{n-1}+1)\rho=o(1)$ uniformly for $n\le n_*$.
+This completes the induction on $j$.
+
+Finally, take any monomial $D_j(xy)^hM$ with $M$ on the tail.
+Write $R=g_j+(1+\tau)h+\lambda\sigma(M)$ for its total grade.
+If $R<S$, the desired bound follows from $m_S(\ell)\le D$.
+If $R\ge S$, then~\eqref{eq:pair}, \eqref{eq:head} and $2\le a^\tau$ give
+\begin{align*}
+ |\ell(D_j(xy)^hM)|
+ &\le (2a)^h a^{\lambda\sigma(M)} H_jD\\
+ &\le a^{R+(\lambda-1)S}D
+ \le a^{\lambda R}D .
+\end{align*}
+This proves~\eqref{eq:dual}.
+\end{proof}
+
+\section{Rank and the number of starts}\label{sec:rank}
+
+Take $n=n_*$ and use all starts of the prescribed rows in the
+block. For $0\le S\le F$, let $\cV(S)$ be the space spanned by the
+columns of monomials of grade at most $S$. There are finitely many,
+since each exponent costs at least $c/2$ per unit in ordinary weight.
+
+\begin{lemma}\label{lem:minor}
+For $0\le S\le F$, the space $\cV(S)$ has the property
+of Section~\ref{sec:separation} with $K=(2n+2)N$.
+\end{lemma}
+
+\begin{proof}
+Fix a nonempty subset of the rows. Read the monomials by nondecreasing
+grade, breaking ties arbitrarily. Keep a column when it increases
+the rank on the subset. Choose rows in the subset on which the
+retained columns give a nonsingular square matrix. Its determinant
+is a nonzero integer.
+
+For each retained monomial $M$ of grade $S_0$, subtract its orthogonal
+projection onto the span of \emph{all} monomials of grade strictly
+below $S_0$, using the Euclidean inner product on \emph{all} rows.
+Call the resulting column $R$. On the chosen subset the subtracted
+column lies in the span of the preceding retained columns. Thus the
+change on the square matrix is triangular with unit diagonal and
+preserves its determinant.
+
+For $\ell(f)=\langle R,f\rangle$ we have $m_{S_0}(\ell)=0$.
+Proposition~\ref{prop:dual} gives
+\[
+      \|R\|_2^2=\ell(M)
+         \le a^{2n+1}\|\ell\|
+         \le a^{2n+1}\sqrt a\,\|R\|_2 ,
+\]
+where the last inequality uses Cauchy--Schwarz and the fact that
+there are at most $a$ starts. Hence $\norm R\le e^K$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+If there is at least one row, then
+\[
+         \log\dim\cV(F)\le
+         \frac{L^2}{2\log\lambda}+O_c(L\log L).
+\]
+\end{lemma}
+
+\begin{proof}
+Call a monomial pure if it is pure at every position. Such monomials
+of grade at most $F$ span $\cV(F)$. Indeed no nonconstant power at
+position $n$ can occur, since $\lambda^n\alpha>F$. For $i<n$,
+replacing a factor $x_iy_i$ by $a-x_{i+1}$ lowers the total degree
+in each resulting term. The grade decreases by
+$(1+\tau)\lambda^i$ on removing the pair, and inserting $x_{i+1}$
+costs at most $G\lambda^{i+1}\le\lambda^i$ by
+Lemma~\ref{lem:grade}. Repeating proves the assertion.
+
+At position $i<n$ there are at most $1+4F\lambda^{-i}/c$ pure
+choices. Since $F\lambda^{-i}\ge\alpha$ there, we get
+\begin{align*}
+ \log\dim\cV(F)
+   &\le \sum_{i=0}^{n-1}\log(1+4F\lambda^{-i}/c)\\
+   &\le n\log F-\frac{n(n-1)}2\log\lambda+O_c(n)\\
+   &=\frac{(\log F)^2}{2\log\lambda}+O_c(\log F).
+\end{align*}
+Here $n=(\log F)/\log\lambda+O_c(1)$. Now $\log F=L+7\log L$.
+\end{proof}
+
+\begin{proposition}\label{prop:block}
+The number of remainders in the block is at most
+\[
+          \exp\!\left(\frac{L^2}{2\log\lambda}+O_c(L\log L)\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $m_0$ be the number of starts. If $m_0<8$, the block has at
+most $n+7$ terms and we are done. Otherwise choose
+\[
+ m=\min\bigl(m_0,\fl{\exp(L^{5/2})}\bigr)
+\]
+of the rows. This preliminary restriction keeps the depth of the
+following subdivision within the available grade.
+
+Take $J=\cl L$ and $T=\cl{NL^4}$. The first remainder $z=x_0$
+is distinct on the rows. Since $G\le1$, Lemma~\ref{lem:grade} gives
+\[
+           (z-z_0)^T\cV(S-T)\subseteq\cV(S)
+                  \qquad(T\le S\le F).
+\]
+By Lemma~\ref{lem:minor}, the rank factor in~\eqref{eq:split} is
+at least $1-1/L$ for large $a$, since $K=O_c(NL)$ and $m\le a$.
+The retained fraction of the rows is also at least $1-1/L$.
+
+Start with the $m$ chosen rows at grade $F$. Split any group
+of at least eight rows at grade $S$ using Lemma~\ref{lem:split}
+with spaces $\cV(S-T)$ and $\cV(S)$, and assign grade $S-T$ to
+each child.
+
+Each child has at most three quarters of the parent's size.
+Since $4\log(4/3)>1$, the depth is at most $h=\cl{4\log m}$.
+This procedure is possible because $hT=O(NL^{13/2})\le F$ for
+large $a$.
+
+At a terminal group the rank is at least its size divided by eight,
+by the constant column. At each split, the rank on the parent is at least $1-1/L$ times the
+sum of the child ranks. The sum of the child sizes is at least
+$1-1/L$ times the parent size. Induction back up the tree gives
+\[
+                 \dim\cV(F)\ge \frac m8(1-1/L)^{2h}.
+\]
+It follows that $(1-O(1/L))\log m\le\log\dim\cV(F)+O(1)$.
+Applying Lemma~\ref{lem:count}, we obtain
+\[
+                 \log m\le \frac{L^2}{2\log\lambda}+O_c(L\log L).
+\]
+As $\log\lambda$ is bounded away from zero in terms of $c$, this
+excludes $m=\fl{\exp(L^{5/2})}$ for large $a$. Thus $m=m_0$.
+Restoring the last $n=O_c(L)$ remainders proves the proposition.
+\end{proof}
+
+\section{Proof of the bounds}\label{sec:bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Subdivide $[A,2A)$ into $\cl{64a^t}$ half-open intervals of equal
+length. The visits to each nonempty one form a consecutive block
+since the remainders decrease strictly. Its width is at most
+$Aa^{-t}/64$, so Proposition~\ref{prop:block} applies. Summing gives
+\[
+         V(a,b,A)\le a^t
+              \exp\!\left(\frac{L^2}{2\log\lambda}+O_c(L\log L)\right).
+\]
+Since $\lambda^{-1}=s+1/L$, we have
+$1/\log\lambda=1/\log(1/s)+O_c(1/L)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+Distinctness of the positive remainders and of their quotients gives
+\begin{equation}\label{eq:ends}
+                   V(a,b,A)\le\min(2A,a/A).
+\end{equation}
+Thus $s$ outside $[1/5,4/5]$ gives at most $2a^{1/5}$ terms
+in any one interval.
+
+On $[1/5,4/5]$ the function $s\mapsto1/(2\log(1/s))$ has bounded
+derivative. With $d=|s-1/2|$ and a suitable absolute constant $H$,
+\begin{align*}
+ s(1-s)N+\frac{L^2}{2\log(1/s)}
+   &\le \frac N4+\frac{L^2}{2\log 2}-Nd^2+HL^2d\\
+   &\le \frac N4+\frac{L^2}{2\log 2}+\frac{H^2L^4}{4N}.
+\end{align*}
+The last term tends to zero. Apply Theorem~\ref{thm:local} with
+$c=1/5$ and sum over $A=1,2,4,\ldots$ up to $a$. There are $O(N)$
+such intervals, adding only $O(L)$ to the logarithm of the bound.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:power}]
+The first estimate follows from~\eqref{eq:global} since $L^2=o(N)$.
+For the second take $c=\min(1/5,\eps/2)$. Use~\eqref{eq:local} in
+the interior, where $\log(1/s)$ is bounded below in terms of $\eps$,
+and~\eqref{eq:ends} elsewhere, where $V(a,b,A)\le2a^c$.
+The trivial bound $P(a,b)\le b$ absorbs the finitely many small
+dividends into the constants.
+\end{proof}
+
+\section*{Formal verification and provenance}
+
+The accompanying Lean~4 project \texttt{pierce-quarter-power}
+states the results directly for any sequence of natural numbers
+satisfying the division rule through its first zero.
+The six statements are in \lean{PierceQuarter}. The declarations
+\lean{exists_run} and \lean{unique_run} establish existence and
+uniqueness up to that zero. Theorems~\ref{thm:global} and~\ref{thm:local}
+are \lean{quarter_power} and \lean{dyadic}, with explicit quantifiers
+for the error constants and thresholds.
+The declarations \lean{uniform} and \lean{local_bound} give
+Corollary~\ref{cor:power}.
+
+The formal argument uses rounded logarithmic heights. It obtains
+bounded columns by separation in the supremum norm and preserves
+the determinant by minimising a sum of integer grades. In
+Lemma~\ref{lem:minor} we used Euclidean projection and a greedy
+choice of columns. Both proofs derive all the required
+number-theoretic estimates.
+
+Jason Davies initiated and directed this investigation.
+OpenAI's Codex developed the quarter-power argument and its Lean
+formalisation, drafted and revised the manuscript, and performed
+mathematical and bibliographic checks. The project reuses the
+elementary orbit definitions and lemmas from the author's earlier
+formalisation~\cite{Davies}.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Ahn}
+M.~W.~Ahn,
+\art{https://arxiv.org/abs/2610.26594}{Uniform lower bounds for the
+average length of finite Pierce expansions},
+arXiv:2610.26594 (2026).
+
+\bibitem{BGJK}
+O.~Baraskar, P.~Gokhale, S.~Jain and A.~Kie\.zun,
+\art{https://arxiv.org/abs/2609.24412}{Asymptotic behavior of iterated
+sets of remainders}, arXiv:2609.24412 (2026).
+
+\bibitem{BV}
+O.~Baraskar and I.~Vukusic,
+\art{https://cs.uwaterloo.ca/journals/JIS/VOL29/Vukusic/vukusic2.pdf}{Bounds
+for sets of remainders},
+J.~Integer Seq. \textbf{29} (2026), Article~26.1.4, 18~pp.
+
+\bibitem{BP}
+E.~Bombieri and J.~Pila,
+\art{https://doi.org/10.1215/S0012-7094-89-05915-2}{The number of integral
+points on arcs and ovals}, Duke Math.~J. \textbf{59} (1989), 337--357.
+
+\bibitem{CP}
+Z.~Chase and M.~Pandey,
+\art{https://arxiv.org/abs/2211.08374}{On the length of Pierce expansions},
+arXiv:2211.08374 (2022).
+
+\bibitem{Davies}
+J.~Davies,
+\art{https://hexagonmath.org/2610.00588v1}{Hankel determinants and the
+length of finite Pierce expansions}, Hexagon 2610.00588v1 (2026).
+
+\bibitem{ES}
+P.~Erd\H{o}s and J.~O.~Shallit,
+\art{https://www.numdam.org/item/JTNB_1991__3_1_43_0/}{New bounds on the
+length of finite Pierce and Engel series},
+S\'em. Th\'eor. Nombres Bordeaux (2) \textbf{3} (1991), 43--53.
+
+\bibitem{Keselj}
+V.~Ke\v{s}elj,
+\art{https://cs.uwaterloo.ca/research/tr/1996/21/cs-96-21.pdf}{Length of
+finite Pierce series: theoretical analysis and numerical computations},
+Technical Report CS-96-21, University of Waterloo, 1996.
+
+\bibitem{Mays}
+M.~E.~Mays,
+\art{https://www.fq.math.ca/Scanned/25-3/mays.pdf}{Iterating the division
+algorithm}, Fibonacci Quart. \textbf{25} (1987), 204--213.
+
+\bibitem{Pierce}
+T.~A.~Pierce,
+\art{https://www.jstor.org/stable/2299963}{On an algorithm and its use in
+approximating roots of algebraic equations},
+Amer. Math. Monthly \textbf{36} (1929), 523--525.
+
+\bibitem{Shallit}
+J.~O.~Shallit,
+\art{https://www.fq.math.ca/Scanned/24-1/shallit.pdf}{Metric theory of
+Pierce expansions}, Fibonacci Quart. \textbf{24} (1986), 22--40.
+
+\bibitem{OPG}
+J.~O.~Shallit,
+\art{https://www.openproblemgarden.org/op/a_discrete_iteration_related_to_pierce_expansions}{A
+discrete iteration related to Pierce expansions},
+Open Problem Garden, 11~June 2008.
+
+\end{thebibliography}
+\end{document}

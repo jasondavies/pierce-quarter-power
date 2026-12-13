@@ -1,0 +1,202 @@
+Local verification of A quarter-power bound for finite Pierce expansions
+13 December 2026, Linux x86_64
+
+SHA-256 of checked inputs and manuscript PDF
+============================================
+bb116ced71cc1eb8216c055cc6e710eb8e247b52d05dd3a504222bcf4e03f64e  Axioms.lean
+7efca65f6da316abe3a4972a292833c5e8e0d2ae3b9cefcea43d48cc8234d6e6  Challenge.lean
+e97c949286780602009a6c0ac02dce41acc7bce1614bcd80dc76022f6bfc6438  PierceQuarter/Annuli.lean
+831a78b4d192948797fb3ab99b286c1cf2958e3999f44f64711b9327eaf44a33  PierceQuarter/Blocks.lean
+144f706f49206a4caa1a602f3f6eeab443af61861a437b59d0247d7d3b69783e  PierceQuarter/Cells.lean
+6e99033a4d270bc6acea2deb384bc4f15be272694ba9bb80ff6794862897921a  PierceQuarter/Center.lean
+4f821b8833507e6cf888ad9a193993ebde360f6395d7da38c13cb0583b5ca631  PierceQuarter/Corollaries.lean
+8cdbde7ede83d7dc29d2f46a2e162498af4999644fbb47bfb321174450058960  PierceQuarter/Counting.lean
+368da917ea4356b215480e92ffc25b7b0499e29830aef58faeadf529f8a771e5  PierceQuarter/Dual.lean
+80a759ba965a07db8d21f1655b4d294c16e75c0ead699600e4ce2dcee836b23b  PierceQuarter/Dyadic.lean
+12645224ed3887db20624f3635a7a138fb372b97fd2643407ffeb003a38366d3  PierceQuarter/Estimates.lean
+7b2b1d10fab7c95ac91206825c9c3dabff82a75918153f07f7e34a06bc7cb208  PierceQuarter/Global.lean
+f6bbab56bd0c9c5541c2ba0462029cb7d347279e746b71a8474f90cbc42419f3  PierceQuarter/Grades.lean
+5b682b4428c810764b252130e414b63b77d0aa90c9f5d94438235d3d17952af3  PierceQuarter/Heights.lean
+d8b0fbe65f0e14fb30a4a4bdf18ae7777be2008005df3574a49da1fd0bea3fd3  PierceQuarter/Interval.lean
+9d7067770f564afe6cb04f558fcd8a9c96a04d2f387577fdd2649361b6c0f435  PierceQuarter/Length.lean
+8367bf655f52ef874db036d5d9fe5b15788f93d22162db5396fb284e9636e4cb  PierceQuarter/Minors.lean
+40ca5eae03ca8b045de19f12658695f0e053ddb85720af7aa09cf1495f48bb44  PierceQuarter/Moments.lean
+995d32cea60bdbcdde9bb9f2cfdad46000de43bed0cd0665dfea5daa7fe8f61b  PierceQuarter/Normal.lean
+17fa0113a83e5bacb39bea73cbac1436ae63ae5f973dc5e5dabb76e5bd502fb4  PierceQuarter/Orbit.lean
+703dece39a51ce4649eef16bcc2e880a182052acec9fff7c31d850651d5019df  PierceQuarter/Order.lean
+2b967a347e22513972b9faa760d8b2111a8fab82a1621a3a007dc19c27786fac  PierceQuarter/Powers.lean
+3acbdd273d5a9ae6ac79b946c1776ff9ae907d07ec54ae7178eb9480ef18563b  PierceQuarter/Reduction.lean
+1b4ab4cc67e20006ca0df5ce82af6989aa0e6d25882a265faa10e4684aeb5e5b  PierceQuarter/Representatives.lean
+82c503e10c1d4f755f6658df1445b2be711eed52225a1c4c9a81d67fca28ec07  PierceQuarter/Runs.lean
+4ba1e7cf0d8b6e6b406b6f9266a055cd247330e846f56f731f896c1725351c85  PierceQuarter/Scale.lean
+a142bae3edf07515089bcb25723f58f888e3e96dc2883f0ed41241085ce8c980  PierceQuarter/Size.lean
+1ae84d7a7fdd38d933fd84ef652a9335edfb9cc892dc6af44cff72f98e6e3b2e  PierceQuarter/Stride.lean
+9c16fec65641ff8f4a0882b948a9ec6ea331c25d3635e8ba4d44c66fddb940b5  PierceQuarter/Transfer.lean
+0aa9d61eb7af8856f07c109ea9857ca3767b04e7d0830f937ea9223a630e4a5c  PierceQuarter/Tree.lean
+8d0e2bb8d06464366c6a8b1d8cd2e4e61bf645999ba5536995dfc221171a27c7  PierceQuarter/WindowBound.lean
+8f4f876110b7e327b2fd7fe2c2836a438cb9c9dc35855502d809cf87d9c77e8a  PierceQuarter.lean
+efeeba02f32aa08cc882828b76e395866de34800c0cf6d97ed2f36b71d8fa49f  Solution.lean
+7e822d938558416ef9dbba33d9bb31c90f727f9fd8402d69518f97e1fc2a6715  comparator.json
+9770c856786ce4f75b14066a5e5836d8e0060a47f7714e38494d434c96da8a9d  formalization.yaml
+0f1d84468ea911a6e6876409bea9d653b1f8f1814889c8055c60956a37b496b4  lake-manifest.json
+7d46db94339a85377892413996ce56d274de337085b680a0c1fdd52b112f028e  lakefile.toml
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+34b2ef9d6ee2136b4fabe4a1bff7214d2ff4bdb13ed625d8c8c641c95318e50b  paper/paper.pdf
+ab22902ce7179a68755f766b9fa1baa5bdd3954abc00c33deec490b5bb0083f3  paper/paper.tex
+2265c55612f81979032f4004e7cfea8c4cd35e26678e4a7479ec5bb0d518caab  scripts/build_paper.py
+45bc296bc99cafc2119f4322894cc4ed2b1d2f25af717045fc1c50543a892492  scripts/check_math.py
+080419052cc720a71d07165812328ef4bd8eed8b88cb14ab0c9d03e99979e24f  scripts/check_sources.py
+1bd40a310e3ee6d2ed5f916bf341c2e8fda194ed5d5cd8c642d8074e7d984f21  scripts/controls.py
+ec8646bc21f34688c9edc0cca4d8dde49280ff96e523d10479293906d18d23bb  scripts/package.py
+7fd2922b0e8f64bcb452ec3c40f59dc9dfd01188587adf8055e81a8c63cbc29d  scripts/verify.py
+
+Local source, finite, paper and schema checks
+=============================================
+python3 scripts/check_sources.py
+Checked toolchain, licence, Lake project and 9 Git pins.
+Checked 33 Lean modules and separation of the two import graphs.
+Checked the Run definition and all 6 theorem headers as text.
+Matched the deposit abstract and the six theorem names in the paper.
+Checked local metadata consistency.
+python3 scripts/check_math.py
+Checked 12720 finite runs, expansions and visit counts.
+Checked 52297 terms of centred products, including ties and mixed powers.
+Checked 2868 balanced separations, including tied distances.
+Checked 315 greedy minors after projection on all rows.
+python3 scripts/build_paper.py
+Checked 33 labels and all 12 bibliography entries.
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian)
+Checked 10 pages, 22 embedded fonts and 13 distinct external links.
+Wrote paper/paper.pdf with SHA-256 34b2ef9d6ee2136b4fabe4a1bff7214d2ff4bdb13ed625d8c8c641c95318e50b
+/usr/bin/python3 scripts/check_sources.py --schema "build/v0.4.schema.json"
+Checked toolchain, licence, Lake project and 9 Git pins.
+Checked 33 Lean modules and separation of the two import graphs.
+Checked the Run definition and all 6 theorem headers as text.
+Matched the deposit abstract and the six theorem names in the paper.
+Checked local metadata consistency.
+Validated formalization.yaml against the pinned upstream v0.4 schema.
+
+Fresh proof build with pinned package sources and a local Mathlib download cache
+================================================================================
+python3 scripts/verify.py
+Cache executable build progress omitted.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 2534 already-cached file(s)
+No files to download
+Decompressed 2534 already-cached file(s)
+Completed successfully in 14846 ms!
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+✔ [2546/2584] Built PierceQuarter.Minors (4.8s)
+✔ [2548/2584] Built PierceQuarter.Order (7.0s)
+✔ [2551/2584] Built PierceQuarter.Orbit (7.2s)
+✔ [2552/2584] Built PierceQuarter.Annuli (12s)
+✔ [2554/2584] Built PierceQuarter.Blocks (10s)
+✔ [2555/2584] Built PierceQuarter.Normal (12s)
+✔ [2556/2584] Built PierceQuarter.Size (7.3s)
+✔ [2557/2584] Built PierceQuarter.Tree (5.7s)
+✔ [2558/2584] Built PierceQuarter.Powers (14s)
+✔ [2559/2584] Built PierceQuarter.Stride (4.3s)
+✔ [2560/2584] Built PierceQuarter.Grades (4.4s)
+✔ [2561/2584] Built PierceQuarter.Counting (5.4s)
+✔ [2562/2584] Built PierceQuarter.Moments (7.7s)
+✔ [2563/2584] Built PierceQuarter.Center (7.0s)
+✔ [2564/2584] Built PierceQuarter.Heights (15s)
+✔ [2565/2584] Built PierceQuarter.Transfer (4.6s)
+✔ [2566/2584] Built PierceQuarter.Scale (10s)
+✔ [2567/2584] Built PierceQuarter.Dual (9.6s)
+✔ [2568/2584] Built PierceQuarter.Representatives (8.6s)
+✔ [2569/2584] Built PierceQuarter.Reduction (13s)
+✔ [2570/2584] Built PierceQuarter.WindowBound (6.1s)
+✔ [2571/2584] Built PierceQuarter.Runs (8.1s)
+✔ [2572/2584] Built PierceQuarter.Length (11s)
+✔ [2573/2584] Built PierceQuarter.Cells (31s)
+✔ [2574/2584] Built PierceQuarter.Interval (4.4s)
+✔ [2575/2584] Built PierceQuarter.Dyadic (8.9s)
+✔ [2576/2584] Built PierceQuarter.Global (16s)
+✔ [2577/2584] Built PierceQuarter.Estimates (6.7s)
+✔ [2578/2584] Built PierceQuarter.Corollaries (5.9s)
+✔ [2579/2584] Built PierceQuarter (14s)
+✔ [2581/2584] Built Solution (4.6s)
+ℹ [2583/2584] Built Axioms (17s)
+info: Axioms.lean:64:0: Checked 533 implementation and 11 solution declarations. Allowed axioms [propext, Classical.choice, Quot.sound].
+Build completed successfully (2584 jobs).
+Checked 533 implementation and 11 solution declarations. Allowed axioms [propext, Classical.choice, Quot.sound].
+
+Isolated specification and deliberate failures
+==============================================
+python3 scripts/controls.py
+Challenge compiled against dependencies alone with the six expected holes.
+The traversal rejected an unused additional axiom.
+The proof rejected the change from 1/(2 log 2) to 1/(3 log 2).
+The proof rejected a closed upper endpoint in the dyadic theorem.
+
+Replay on the ten theorem roots
+===============================
+python3 scripts/verify.py --skip-cache --replay
+Per-declaration timings omitted.
+Exporting theorem dependencies...
+Export size 213,834,575 bytes.
+Counts of theorems, axioms and definitions {'thm': 25400, 'axiom': 3, 'def': 7818}
+Export contains all 10 theorems and 5 definitions.
+The only axioms are propext, Classical.choice, Quot.sound.
+Running leanchecker...
+leanchecker accepted the export.
+Running leanchecker-paranoid...
+leanchecker-paranoid accepted the export.
+Running nanoda_bin...
+nanoda_bin accepted the export.
+Running con-ron...
+con-ron: accepted 34050 declarations (--verified)
+con-ron accepted the export.
+Running con-leche...
+con-leche: accepted 34050 declarations (--verified)
+con-leche accepted the export.
+Running lean4lean...
+checked 34047 declarations
+lean4lean accepted the export.
+
+Sandboxed comparison of the six public declarations
+===================================================
+lake comparator --paranoid
+Per-declaration timings omitted.
+Resolving dependencies
+Building Challenge
+⚠ [2071/2072] Built Challenge (5.9s)
+warning: Challenge.lean:30:8: declaration uses `sorry`
+warning: Challenge.lean:34:8: declaration uses `sorry`
+warning: Challenge.lean:39:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
+warning: Challenge.lean:63:8: declaration uses `sorry`
+warning: Challenge.lean:70:8: declaration uses `sorry`
+Build completed successfully (2072 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PierceQuarter.exists_run, PierceQuarter.unique_run, PierceQuarter.quarter_power, PierceQuarter.dyadic, PierceQuarter.uniform, PierceQuarter.local_bound, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (2581 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, PierceQuarter.exists_run, PierceQuarter.unique_run, PierceQuarter.quarter_power, PierceQuarter.dyadic, PierceQuarter.uniform, PierceQuarter.local_bound, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 34047 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 34050 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 34050 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

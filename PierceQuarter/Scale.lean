@@ -62,7 +62,7 @@ theorem big_enough (h : Large M N L) (v : Heights M N s g) : g.N ≤ 2^l := by
     linarith [mul_le_mul_of_nonneg_left log2_lower (Nat.cast_nonneg (α := ℝ) l),
       h.lp,Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 3)]
   have he := Real.exp_le_exp.mpr hn
-  rw [Real.exp_add,Real.exp_log (by norm_num : (0:ℝ) < 3),h.relation,Real.exp_nat_mul,
+  rw [Real.exp_add,Real.exp_log (by norm_num : (0:ℝ) < 3),h.relation,Real.exp_natCast_mul,
     Real.exp_log (by norm_num : (0:ℝ) < 2)] at he
   exact_mod_cast (v.high h).trans he
 

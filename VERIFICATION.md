@@ -4,7 +4,7 @@ The [public specification](Challenge.lean) is small enough to check directly. In
 
 ## Minimal proof build
 
-Use a Linux system with Git, [Elan](https://github.com/leanprover/elan), the build tools for Lean and Python 3.11 or later. The pinned release is `leanprover/lean4:v4.35.0`, compiler revision `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`. The manifest pins the sole direct library dependency, Mathlib, to `56a005855ea17e0b0958f73ec801ae140b0a1679` and eight transitive dependencies to their own Git revisions. No second project, local path dependency, checked-in object file or Mathlib fork is needed.
+Use a Linux system with Git, [Elan](https://github.com/leanprover/elan), the build tools for Lean and Python 3.11 or later. The pinned release is `leanprover/lean4:v4.37.0`, compiler revision `8ace68f13a4e75a6379035dc8cb6366221ca8c1d`. The manifest pins the sole direct library dependency, Mathlib, to `b19a33db3379b26e9dd8e640ee93c4f0548fca0a` and eight transitive dependencies to their own Git revisions. No second project, local path dependency, checked-in object file or Mathlib fork is needed.
 
 From the repository root or an extracted full archive run
 
@@ -29,11 +29,12 @@ The guarded axiom queries cover four canonical estimates and six directly stated
 
 | Declarations in `PierceQuarter` | Axioms reported |
 | --- | --- |
-| `exists_run`, `unique_run` | `propext`, `Quot.sound` |
-| `quarter_power`, `dyadic`, `uniform`, `local_bound` | `propext`, `Classical.choice`, `Quot.sound` |
+| `exists_run`, `unique_run`, `quarter_power`, `dyadic`, `uniform`, `local_bound` | `propext`, `Classical.choice`, `Quot.sound` |
 | `P_sharp`, `visits_sharp`, `P_le_quarter`, `visits_le` | `propext`, `Classical.choice`, `Quot.sound` |
 
-The separate traversal checks the dependencies of every declaration imported from the proof and solution modules, including auxiliaries. It covers 533 implementation declarations and 11 solution declarations in this build. These counts include generated declarations. No additional axioms were reported.
+From Lean 4.37.0 the core definition of `WellFounded.fixF` uses `Classical.choice`. The equations for `P`, which is defined by well-founded recursion, and lemmas such as `Nat.div_le_self` therefore report it. The definitions `Run`, `step`, `orb` and `P` themselves use no axioms.
+
+The separate traversal checks the dependencies of every declaration imported from the proof and solution modules, including auxiliaries. It covers 536 implementation declarations and 11 solution declarations in this build. These counts include generated declarations. No additional axioms were reported.
 
 After building, run `python3 scripts/controls.py`. In a temporary directory it compiles the Challenge with the local project's object files removed from the search path. It expects precisely six proof-hole warnings. It also verifies three failures.
 

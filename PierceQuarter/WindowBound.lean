@@ -37,7 +37,7 @@ theorem Window.ceiling [Fintype ι] (w : Window p x y C) (hs : S ≤ g.p*p.step^
   let V := span ℝ (Set.range B)
   have hc : Fintype.card (Codes g p n) ≤ 2^b := by
     have hc := (codes_card p n).trans (Real.exp_le_exp.mpr hb)
-    rw [Real.exp_nat_mul,Real.exp_log (by norm_num : (0:ℝ) < 2)] at hc
+    rw [Real.exp_natCast_mul,Real.exp_log (by norm_num : (0:ℝ) < 2)] at hc
     exact_mod_cast hc
   refine le_trans ?_ ((finrank_range_le_card (R := ℝ) B).trans hc)
   apply Submodule.finrank_mono

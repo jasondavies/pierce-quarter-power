@@ -57,7 +57,7 @@ theorem cutoff (h : Large M N L) (u : Interior M s) (v : Heights M N s g)
     (w : Stride M L s z) (e : Scale M L l) : (maximum g.N l:ℝ) ≤ g.p*z^n := by
   have hh := Real.exp_le_exp.mpr f.low
   rw [Real.exp_add,h.relation,show 30*log L = ((30:ℕ):ℝ)*log L by norm_num,
-    Real.exp_nat_mul,Real.exp_log h.pos,Real.exp_nat_mul,Real.exp_log w.pos] at hh
+    Real.exp_natCast_mul,Real.exp_log h.pos,Real.exp_natCast_mul,Real.exp_log w.pos] at hh
   have hl : 3*M ≤ L^10 := by
     exact (show (3:ℝ)*M ≤ L by linarith [h.wide,h.m]).trans
       (le_self_pow₀ (by linarith [h.lp]) (by decide : 10 ≠ 0))

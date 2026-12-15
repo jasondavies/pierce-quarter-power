@@ -97,7 +97,7 @@ theorem head_bound (w : Window p x y C)
       (two (p.extra b)*p.raised S (p.allowance (n+1) S A V))
       (acts L (pairPow (x 0) (y 0) b)) := by
   induction h : cost g b using Nat.strong_induction_on generalizing b with
-  | h k ih =>
+  | _ k ih =>
     by_cases hw : wt g b ≤ 2*g.N^200
     · by_cases hb : pure b
       · exact one_pure w hn ht hs hs' hc ha hv L hv' hl _ rfl hb hw

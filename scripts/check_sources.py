@@ -16,7 +16,7 @@ PROJECT = "PierceQuarter"
 PUBLIC = THEOREMS[4:]
 SCHEMA_SHA = "25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce"
 LICENSE_SHA = "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-MANIFEST_SHA = "0f1d84468ea911a6e6876409bea9d653b1f8f1814889c8055c60956a37b496b4"
+MANIFEST_SHA = "591eeb460baf2a1c7c17f0243fafe914214508b1fa1c27fe4ef6101b55404bca"
 
 
 def require(ok, message):
@@ -44,7 +44,7 @@ class UniqueLoader(yaml.SafeLoader):
 
 
 def project():
-    require(read("lean-toolchain").strip() == "leanprover/lean4:v4.35.0",
+    require(read("lean-toolchain").strip() == "leanprover/lean4:v4.37.0",
             "Unexpected toolchain")
     require(sha256((ROOT / "LICENSE").read_bytes()).hexdigest() == LICENSE_SHA,
             "Expected the complete Apache 2.0 text")
@@ -168,10 +168,9 @@ def metadata(schema):
     for entries in [status["main_results"], data["alignment"]]:
         require(tuple(e["declaration"] for e in entries) == PUBLIC,
                 "Metadata and Comparator targets differ")
-    for i, item in enumerate(status["main_results"]):
-        axioms = [AXIOMS[0], AXIOMS[2]] if i < 2 else list(AXIOMS)
+    for item in status["main_results"]:
         require(item["file"] == "Solution.lean" and item["sorry_count"] == 0 and
-                item["comparator_config"] == "comparator.json" and item["axioms"] == axioms
+                item["comparator_config"] == "comparator.json" and item["axioms"] == list(AXIOMS)
                 and not item["literature_dependencies"], "Unexpected theorem metadata")
     print("Checked local metadata consistency.")
     if schema is not None:

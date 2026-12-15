@@ -2,7 +2,7 @@
 """Build the pinned project, audit its declarations and optionally replay the proofs.
 
 The export roots include the primitives used by Lake's comparator. The command
-lines follow Lake/CLI/Check.lean in Lean 4.35.0.
+lines follow Lake/CLI/Check.lean in Lean 4.37.0.
 """
 import argparse
 import json
@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-LEAN_COMMIT = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+LEAN_COMMIT = "8ace68f13a4e75a6379035dc8cb6366221ca8c1d"
 THEOREMS = (
     "PierceQuarter.P_sharp",
     "PierceQuarter.visits_sharp",

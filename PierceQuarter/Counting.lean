@@ -63,7 +63,7 @@ theorem codes_card (p : Profile g) (n : ℕ) :
   have hm : (1:ℝ) ≤ g.M := by exact_mod_cast g.mp
   have hz := p.step_pos
   rw [Fintype.card_prod,Fintype.card_bool,Fintype.card_fin,Real.exp_add,
-    Real.exp_log (by positivity),Real.exp_nat_mul,Real.exp_log hz]
+    Real.exp_log (by positivity),Real.exp_natCast_mul,Real.exp_log hz]
   push_cast
   have hw : (1:ℝ) ≤ g.M*p.step^(n-i.val) := one_le_mul_of_one_le_of_one_le hm
     (one_le_pow₀ p.step_one)

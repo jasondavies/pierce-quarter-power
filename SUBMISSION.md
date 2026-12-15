@@ -13,7 +13,7 @@
 | Keywords | Pierce expansions, iterated remainders, determinant method, formal verification |
 | Manuscript | [PDF](paper/paper.pdf) and [single-file source](paper/paper.tex) |
 | Planned repository | [jasondavies/pierce-quarter-power](https://github.com/jasondavies/pierce-quarter-power) |
-| Formalisation | Lean 4.35.0 and Mathlib, with [six compared statements](Challenge.lean) |
+| Formalisation | Lean 4.37.0 and Mathlib, with [six compared statements](Challenge.lean) |
 
 The [previous Hexagon paper](https://hexagonmath.org/2610.00588v1) links to [ORCID 0009-0009-2264-445X](https://orcid.org/0009-0009-2264-445X). Confirm the contributor account at deposit. The Palomar metadata uses the author's name as a string and omits optional ORCID information.
 

@@ -171,7 +171,7 @@ private theorem growth {l : ℕ} (hl : 0 < l) : (l+1)^l ≤ 4*l^l := by
   have ht : ((l+1:ℝ)/l)^l ≤ 4 := by
     rw [add_div,div_self hp.ne',add_comm]
     refine (pow_le_pow_left₀ (by positivity) (Real.add_one_le_exp (1/(l:ℝ))) _).trans ?_
-    rw [← Real.exp_nat_mul,mul_one_div,div_self hp.ne']
+    rw [← Real.exp_natCast_mul,mul_one_div,div_self hp.ne']
     linarith [Real.exp_one_lt_three]
   rw [div_pow,div_le_iff₀ (by positivity)] at ht
   exact_mod_cast ht

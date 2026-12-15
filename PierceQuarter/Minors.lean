@@ -111,7 +111,7 @@ def Lower (Y : J → ι → ℝ) (d : J → ℕ) (k : ℕ) :=
   span ℝ (Y '' {j | d j < k})
 
 /-- On tuples up to the first nonzero grade, lower corrections preserve the value. -/
-theorem preserve (F : MultilinearMap ℝ (fun _ : Fin m => ι → ℝ) ℝ)
+theorem preserve (F : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => ι → ℝ) ℝ)
     (h : ∀ j, Y j - Z j ∈ Lower Y d (d j))
     (hD : ∀ x : Fin m → J, (∑ i, d (x i)) < D → F (Y ∘ x) = 0)
     (S : Finset (Fin m)) (x : Fin m → J) (hx : (∑ i, d (x i)) ≤ D) :
@@ -150,7 +150,7 @@ theorem preserve (F : MultilinearMap ℝ (fun _ : Fin m => ι → ℝ) ℝ)
     rw [piecewise_insert]
     exact ha.symm.trans (ht.trans (ih x hx))
 
-theorem minimal (F : MultilinearMap ℝ (fun _ : Fin m => ι → ℝ) ℝ)
+theorem minimal (F : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => ι → ℝ) ℝ)
     (h : ∀ j, Y j - Z j ∈ Lower Y d (d j))
     {u : Fin m → J} (hu : F (Y ∘ u) ≠ 0) :
     ∃ x : Fin m → J, F (Y ∘ x) ≠ 0 ∧ F (Z ∘ x) = F (Y ∘ x) := by
@@ -163,7 +163,7 @@ theorem minimal (F : MultilinearMap ℝ (fun _ : Fin m => ι → ℝ) ℝ)
     fun y hy => by_contra fun hz => Nat.find_min hp hy ⟨y,rfl,hz⟩
   simpa using preserve F h hr univ x hx.le
 
-def minor (r : Fin m → ι) : MultilinearMap ℝ (fun _ : Fin m => ι → ℝ) ℝ :=
+def minor (r : Fin m → ι) : MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => ι → ℝ) ℝ :=
   (Matrix.detRowAlternating (n := Fin m) (R := ℝ)).toMultilinearMap.compLinearMap
     (fun _ => LinearMap.funLeft ℝ ℝ r)
 

@@ -128,13 +128,13 @@ status:
     - declaration: PierceQuarter.exists_run
       file: Solution.lean
       sorry_count: 0
-      axioms: [propext, Quot.sound]
+      axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
       literature_dependencies: []
     - declaration: PierceQuarter.unique_run
       file: Solution.lean
       sorry_count: 0
-      axioms: [propext, Quot.sound]
+      axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
       literature_dependencies: []
     - declaration: PierceQuarter.quarter_power
